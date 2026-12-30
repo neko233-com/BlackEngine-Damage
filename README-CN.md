@@ -4,7 +4,7 @@
 
 BlackEngine 伤害计算：物理、魔法与真实伤害；暴击缩放；防御与抗性减伤；百分比与固定格挡；可配置规则与 JSON 配置。
 
-属于 `BlackEngine-*` 游戏引擎专属库家族。JSON 解析与资源校验依赖 `wang-json`（`wjson`）。
+属于 `BlackEngine-*` 游戏引擎专属库家族。JSON 解析与资源校验依赖 `wang-json`（`WangJson`）。
 
 ## 特性
 
@@ -25,7 +25,7 @@ BlackEngine-Damage/
 ├── README-CN.md
 ├── src/
 │   ├── Lib.wang          # 运行时 API（入口）
-│   ├── Resources.wang    # manifest/config 校验（wjson）
+│   ├── Resources.wang    # manifest/config 校验（WangJson）
 │   └── resources/        # 库自带的默认资源
 │       ├── manifest.json
 │       └── default-rules.json
@@ -46,7 +46,7 @@ BlackEngine-Damage/
 
 - 默认资源：`src/resources/manifest.json`、`src/resources/default-rules.json`；测试夹具：`tests/resources/sample-damage.json`
 - 测试：`Damage.test.wang`（3）、`Resources.test.wang`（1）、`Fixture.test.wang`（1）
-- 全部测试在 VM 与 native 模式均通过（`wang test` / `wang test --native`）
+- 参见下方 Wang 1.0.11 实测范围。
 - 在库根目录执行：
 
 ```bash
@@ -57,3 +57,9 @@ wang test --native tests/Damage.test.wang
 ## 许可证
 
 见 `LICENSE`。
+
+## Wang / BlackEngine 兼容范围
+
+要求 Wang **1.0.11**，声明 BlackEngine **>=0.5.0**。以 `wang-toolchain.toml`、`blackengine-module.toml` 和不可变 v3 `wang.lock` 为准；`WangJson` 固定提交 `773cb30ac82968053c8108b3193bffce6f522b84`，不得隐式更新锁文件。
+
+官方 Wang v1.0.11 Mac ARM64（`CWANG=0`）实测：严格所有权检查通过；Source VM、WBC、Native 各 **5/5**，覆盖 `Damage.test.wang`、`Fixture.test.wang`、`Resources.test.wang`。这是本库的定向验证，并不代表未来引擎版本或其它目标已验证。
